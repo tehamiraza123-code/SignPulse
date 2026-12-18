@@ -7,9 +7,13 @@ This application processes live camera frames (front/back camera via CameraX) as
 
 ## Key Features & Customizations
 - **On-Device Gesture Inference:** Runs `GestureRecognizer` in `LIVE_STREAM` mode locally on the device using a `.task` model file placed in `app/src/main/assets/`.
-- **Confidence & Stability Filtering:** Added a minimum confidence threshold (`MIN_GESTURE_SCORE`) and consecutive-frame consistency check (`STABLE_FRAME_COUNT`) in `CameraFragment.kt` to reduce single-frame flicker and false positives.
+- **Confidence & Stability Filtering:** Added a minimum confidence threshold (`MIN_GESTURE_SCORE = 0.40f`) and consecutive-frame consistency check (`STABLE_FRAME_COUNT = 2`) in `CameraFragment.kt` to reduce single-frame flicker and false positives.
 - **Custom Branding & Launch Flow:** Rebranded as **SignPulse** with a custom adaptive launcher icon, updated splash screen (`activity_splash.xml`), and streamlined single-launcher `AndroidManifest.xml` configuration.
 - **Build & Hardware Testing:** Updated Gradle build configuration for modern Android Studio compatibility and verified on physical Android hardware (Infinix Hot 10).
+
+## Empirical Ablation & Report
+We also documented a small-scale empirical test on an **Infinix Hot 10** comparing the filtered setup (`0.40f` score, `2` consecutive frames) against an unfiltered baseline (`0.0f` score, `1` frame) across **Normal Light**, **Low Light**, and **Cluttered Background** for *Open Palm*, *Thumbs Up*, and *Victory* (10 trials each):
+- [Empirical Ablation and Failure-Mode Report](https://github.com/tehamiraza123-code/SignPulse/blob/main/Empirical%20Ablation%20and%20Failure-Mode%20Report.pdf) *(update filename/path if stored under a subfolder or different extension)*
 
 ## Tech Stack
 - **Language:** Kotlin
