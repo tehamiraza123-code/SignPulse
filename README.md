@@ -13,7 +13,7 @@ This application processes live camera frames (front/back camera via CameraX) as
 
 ## Empirical Ablation & Report
 We also documented a small-scale empirical test on an **Infinix Hot 10** comparing the filtered setup (`0.40f` score, `2` consecutive frames) against an unfiltered baseline (`0.0f` score, `1` frame) across **Normal Light**, **Low Light**, and **Cluttered Background** for *Open Palm*, *Thumbs Up*, and *Victory* (10 trials each):
-- [Empirical Ablation and Failure-Mode Report](https://github.com/tehamiraza123-code/SignPulse/blob/main/Empirical%20Ablation%20and%20Failure-Mode%20Report)
+- [SignPulse — Empirical Ablation and Failure-Mode Report.pdf](https://github.com/tehamiraza123-code/SignPulse/blob/main/SignPulse%20%E2%80%94%20Empirical%20Ablation%20and%20Failure-Mode%20Report.pdf)
 
 ## Tech Stack
 - **Language:** Kotlin
